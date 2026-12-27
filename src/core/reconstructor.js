@@ -103,7 +103,7 @@ class Reconstructor {
    * @param c
    */
   static newFace(newFaces, a, b, c) {
-    newFaces.push(new THREE.Face3(a, b, c));
+    newFaces.push({a, b, c});
   }
 
   /**
@@ -142,11 +142,6 @@ class Reconstructor {
     while (repeats-- > 0) {
       this.shrink();
     }
-
-    delete this.geometry.__tmpVertices;
-
-    this.geometry.computeFaceNormals();
-    this.geometry.computeVertexNormals();
   }
 
   /**

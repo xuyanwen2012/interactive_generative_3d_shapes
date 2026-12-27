@@ -1,41 +1,48 @@
 const path = require('path');
-const pkg = require('./package.json');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const buildPath = './build/';
+const {Compilation, sources} = require('webpack');
+
+const html = `<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Interactive Generative 3D Shapes</title>
+  </head>
+  <body>
+    <script src="main.js"></script>
+  </body>
+</html>
+`;
+
+// The page is a single script tag, so it is emitted here instead of through
+// html-webpack-plugin, which brings in vulnerable packages.
+class EmitHtmlPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap('EmitHtmlPlugin', (compilation) => {
+      compilation.hooks.processAssets.tap({
+        name: 'EmitHtmlPlugin',
+        stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
+      }, () => compilation.emitAsset('index.html', new sources.RawSource(html)));
+    });
+  }
+}
 
 module.exports = {
   entry: ['./src/client/entry.js'],
   output: {
-    path: path.join(__dirname, buildPath),
-    filename: '[name].[hash].js'
+    path: path.join(__dirname, 'build'),
+    filename: 'main.js',
+    clean: true
   },
   target: 'web',
   devtool: 'source-map',
-  module: {
-    rules: [
-      {
-        test: /\.js$/,
-        use: 'babel-loader',
-        exclude: path.resolve(__dirname, './node_modules/')
-      }, {
-        test: /\.(jpe?g|png|gif|svg|tga|gltf|babylon|mtl|pcb|pcd|prwm|obj|mat|mp3|ogg)$/i,
-        use: 'file-loader',
-        exclude: path.resolve(__dirname, './node_modules/')
-      }, {
-        test: /\.(vert|frag|glsl|shader|txt)$/i,
-        use: 'raw-loader',
-        exclude: path.resolve(__dirname, './node_modules/')
-      }, {
-        type: 'javascript/auto',
-        test: /\.(json)/,
-        exclude: path.resolve(__dirname, './node_modules/'),
-        use: [{
-          loader: 'file-loader'
-        }],
-      }
-    ]
+  devServer: {
+    // Serve the OBJ files that the viewer loads, and nothing else in the repo.
+    static: {
+      directory: path.join(__dirname, 'models'),
+      publicPath: '/models'
+    }
   },
   plugins: [
-    new HtmlWebpackPlugin({'title': 'three-seed project'})
+    new EmitHtmlPlugin()
   ]
 };

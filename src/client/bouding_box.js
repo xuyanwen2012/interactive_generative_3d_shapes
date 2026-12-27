@@ -22,7 +22,7 @@ export default class BoundingBox extends LineSegments {
 
     const geometry = new BufferGeometry();
     geometry.setIndex(new BufferAttribute(indices, 1));
-    geometry.addAttribute('position', new BufferAttribute(positions, 3));
+    geometry.setAttribute('position', new BufferAttribute(positions, 3));
 
     super(geometry, new LineBasicMaterial({color: color}));
 

@@ -1,8 +1,16 @@
 # Interactive Generative 3D Shapes
 > A Three.js implementation of ShrinkWrap algorithm for 3D shape parameterization. 
 
+This is an unofficial reproduction, by Ivan Xu and [Seiji Emery](https://github.com/SeijiEmery), of this paper:
+
+> Nobuyuki Umetani. 2017. **Exploring Generative 3D Shapes Using Autoencoder Networks**. In *SIGGRAPH Asia 2017 Technical Briefs*. [[DOI]](https://doi.org/10.1145/3145749.3145758) [[Autodesk Research page]](https://www.research.autodesk.com/publications/exploring-generative-3d-shapes-using-autoencoder-networks/)
+
+The method is the paper author's work. This code is not affiliated with or endorsed by Autodesk.
+
 
 ## Install
+
+Requires Node.js 22.18 or newer.
 
     npm install
     
@@ -17,6 +25,9 @@ Use the following comand to run WebPack development mode for visualizations.
 ```
 $ npm run start
 ```
+
+The viewer loads `models/1b94aad142e6c2b8af9f38a1ee687286.obj`, which is not included in this repository.
+
 ### OBJ Preprocessor
 
 #### Processing models:
@@ -95,6 +106,8 @@ Note that this only specifies that you want to -load- from that path and will ne
 
 #### Other options
 
+**Only load datasets you trust.** The dataset is a Python pickle, and loading a pickle can run any code it contains.
+
 You can set the dataset source (expects a URL) with
 
 	--use-dataset <dataset-path>
@@ -168,5 +181,5 @@ You can find samples of all of the above at <https://github.com/SeijiEmery/shape
 <br>ShapeNetCore [[Link]](http://shapenet.cs.stanford.edu/shrec16/): 51300 models for 55 categories.
 <p align="center"><img width="50%" src="http://msavva.github.io/files/shapenet.png" /></p>
 
-:gem: <b>Exploring Generative 3D Shapes Using Autoencoder Networks (Autodesk 2017)</b> [[Paper]](https://www.autodeskresearch.com/publications/exploring_generative_3d_shapes)
+:gem: <b>Exploring Generative 3D Shapes Using Autoencoder Networks (Autodesk 2017)</b> [[Paper]](https://www.research.autodesk.com/publications/exploring-generative-3d-shapes-using-autoencoder-networks/)
 <p align="center"><img width="50%" src="https://github.com/timzhang642/3D-Machine-Learning/blob/master/imgs/Exploring%20Generative%203D%20Shapes%20Using%20Autoencoder%20Networks.jpeg" /></p>
