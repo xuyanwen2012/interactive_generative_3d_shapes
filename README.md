@@ -32,8 +32,9 @@ The viewer loads `models/1b94aad142e6c2b8af9f38a1ee687286.obj`, which is not inc
 
 #### Processing models:
 
-To process models (obj => shrinkwrap params), run
+To process models (obj => shrinkwrap params), run the commands below. The output directory must exist first.
 
+    $ mkdir -p <output-directory>
     $ node index.js process <input-model-directory> <output-directory>
 
 There are some nice options, like `--limit <N>` (only runs the processor on N files), `--levels <N>` (set subdivision levels), and `--rebuild` (by default, the preprocessor will skip reprocessing files that already exist in the output directory, but this can be overridden with `--rebuild`). 
@@ -44,8 +45,9 @@ Warning: `--workers` is currently broken and should not be used.
 
 #### Reconstructing models:
 
-To reconstruct models (shrinkwrap params => obj), run
+To reconstruct models (shrinkwrap params => obj), run the commands below. The output directory must exist here too.
 
+    $ mkdir -p <output-obj-directory>
     $ node index.js reconstruct <input-param-directory> <output-obj-directory>
 
 Again, there are several options you can list using `node index.js reconstruct --help`.
