@@ -2,17 +2,23 @@
 
 const THREE = require('three');
 
-class NaiveBox extends THREE.Geometry {
+/**
+ * A box whose vertices and faces are subdivided in place. It replaces
+ * THREE.Geometry, which three.js removed in r125.
+ */
+class NaiveBox {
 
   /**
    * @param cornerPoints {Array.<Vector3>} Must contain 8 Vector3 describing
    * the corresponding corner points.
    */
   constructor(cornerPoints) {
-    super();
-
     this.vertices = cornerPoints.slice(0);
-    this.faces.length = 0;
+
+    /**
+     * @type {Array.<{a: number, b: number, c: number}>}
+     */
+    this.faces = [];
 
     /**
      *      Note the index here should match the .vertices
@@ -38,21 +44,31 @@ class NaiveBox extends THREE.Geometry {
       | 5__|_4     \|/
       1/___0/
     */
-    this.faces.push(new THREE.Face3(1, 0, 2));
-    this.faces.push(new THREE.Face3(3, 1, 2));
-    this.faces.push(new THREE.Face3(0, 4, 6));
-    this.faces.push(new THREE.Face3(2, 0, 6));
-    this.faces.push(new THREE.Face3(4, 5, 7));
-    this.faces.push(new THREE.Face3(6, 4, 7));
-    this.faces.push(new THREE.Face3(5, 1, 3));
-    this.faces.push(new THREE.Face3(7, 5, 3));
-    this.faces.push(new THREE.Face3(3, 2, 6));
-    this.faces.push(new THREE.Face3(7, 3, 6));
-    this.faces.push(new THREE.Face3(5, 4, 0));
-    this.faces.push(new THREE.Face3(1, 5, 0));
+    this.faces.push({a: 1, b: 0, c: 2});
+    this.faces.push({a: 3, b: 1, c: 2});
+    this.faces.push({a: 0, b: 4, c: 6});
+    this.faces.push({a: 2, b: 0, c: 6});
+    this.faces.push({a: 4, b: 5, c: 7});
+    this.faces.push({a: 6, b: 4, c: 7});
+    this.faces.push({a: 5, b: 1, c: 3});
+    this.faces.push({a: 7, b: 5, c: 3});
+    this.faces.push({a: 3, b: 2, c: 6});
+    this.faces.push({a: 7, b: 3, c: 6});
+    this.faces.push({a: 5, b: 4, c: 0});
+    this.faces.push({a: 1, b: 5, c: 0});
+  }
 
-    this.computeFaceNormals();
-    this.computeVertexNormals();
+  /**
+   * @return {BufferGeometry} non-indexed, with smooth vertex normals
+   */
+  toBufferGeometry() {
+    const index = [];
+    this.faces.forEach(face => index.push(face.a, face.b, face.c));
+
+    const indexed = new THREE.BufferGeometry().setFromPoints(this.vertices);
+    indexed.setIndex(index);
+    indexed.computeVertexNormals();
+    return indexed.toNonIndexed();
   }
 }
 

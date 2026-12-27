@@ -1,3 +1,6 @@
+// Early experiment, not used by the rest of the project (see autoencoder.py).
+// It needs @tensorflow/tfjs-node, which is not in package.json because of its
+// vulnerable dependencies.
 const tf = require('@tensorflow/tfjs-node');
 
 const fs = require('fs');

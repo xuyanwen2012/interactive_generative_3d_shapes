@@ -38,7 +38,7 @@ class ShrinkWrapper {
     /**
      * @type {Mesh}
      */
-    this.mesh = new THREE.Mesh(this.geometry, this.material);
+    this.mesh = new THREE.Mesh(this.geometry.toBufferGeometry(), this.material);
 
     /**
      * @type {Array.<Number>}
@@ -131,7 +131,7 @@ class ShrinkWrapper {
    * @param c
    */
   static newFace(newFaces, a, b, c) {
-    newFaces.push(new THREE.Face3(a, b, c));
+    newFaces.push({a, b, c});
   }
 
   /**
@@ -173,10 +173,7 @@ class ShrinkWrapper {
       this.shrink();
     }
 
-    delete this.geometry.__tmpVertices;
-
-    this.geometry.computeFaceNormals();
-    this.geometry.computeVertexNormals();
+    this.mesh.geometry = this.geometry.toBufferGeometry();
   }
 
   /**

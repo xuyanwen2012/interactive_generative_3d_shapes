@@ -2,11 +2,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const THREE = require('three');
 const Reconstructor = require('./core/reconstructor');
-
-const OBJExporter = require('three-obj-exporter');
-const exporter = new OBJExporter();
+const writeObj = require('./core/obj_writer');
 
 function reconstruct (args) {
     // console.dir(args);
@@ -17,9 +14,7 @@ function reconstruct (args) {
   const reconstructor = new Reconstructor(data);
   reconstructor.modify(args.levels);
 
-  const material = new THREE.MeshNormalMaterial();
-  const mesh = new THREE.Mesh(reconstructor.geometry, material);
-  const result = exporter.parse(mesh);
+  const result = writeObj(reconstructor.geometry.toBufferGeometry());
 
   console.log(`saving as ${args.output}`);
     fs.writeFileSync(args.output, result, 'utf8');
